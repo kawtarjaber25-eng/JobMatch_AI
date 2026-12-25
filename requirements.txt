@@ -1,0 +1,31 @@
+# Extraction / réseau
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+python-dotenv>=1.0
+
+# Données / Excel / Parquet
+pandas>=2.2
+numpy>=1.26
+openpyxl>=3.1
+pyarrow>=16.0
+
+# Machine Learning
+scikit-learn>=1.5
+joblib>=1.4
+
+# IA générative (Gemini ; Ollama via HTTP local, sans dépendance supplémentaire)
+google-genai>=1.0
+
+# NoSQL
+pymongo>=4.8
+
+# Big Data distribué (nécessite Java 17+)
+pyspark>=3.5
+
+# Visualisation / Dashboard
+streamlit>=1.38
+plotly>=5.24
+
+pypdf>=7.0
+python-docx>=1.1
