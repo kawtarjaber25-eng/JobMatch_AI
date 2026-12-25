@@ -21,7 +21,29 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+st.markdown("""
+<style>
+header[data-testid="stHeader"] {
+    display: none !important;
+}
 
+div[data-testid="stToolbar"] {
+    display: none !important;
+}
+
+div[data-testid="stDecoration"] {
+    display: none !important;
+}
+
+#MainMenu, footer {
+    display: none !important;
+}
+
+div[data-testid="stAppViewBlockContainer"] {
+    padding-top: 1rem !important;
+}
+</style>
+""", unsafe_allow_html=True)
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
