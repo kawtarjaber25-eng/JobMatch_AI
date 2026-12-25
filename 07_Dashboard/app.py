@@ -233,10 +233,7 @@ DOMAINES_CONFIG = {
         "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85"
     ),
 
-    "Design & Créatif": (
-        "Design graphique, UX/UI, création visuelle et direction artistique.",
-        "https://images.unsplash.com/photo-1497235331546-c2b6b2d6e5c9?auto=format&fit=crop&w=900&q=85"
-    ),
+    "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=85"
 
     "Commerce & Ventes": (
         "Vente, développement commercial, relation client et négociation.",
