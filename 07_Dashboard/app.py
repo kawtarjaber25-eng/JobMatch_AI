@@ -189,12 +189,13 @@ footer {
 @st.cache_data(show_spinner=False)
 def charger_donnees():
 
+    
     candidats = [
-        BASE_DIR / "04_IA_Gemini" / "offres_enrichies_ia.xlsx",
-        DATA_FINALE / "offres_finales.xlsx",
-        BASE_DIR / "03_Machine_Learning" / "offres_classifiees_ml.xlsx",
-        BASE_DIR / "02_Preprocessing" / "data_intermediaires" / "offres_preprocessees.xlsx",
-    ]
+    DATA_FINALE / "offres_finales.xlsx",
+    BASE_DIR / "04_IA_Gemini" / "offres_enrichies_ia.xlsx",
+    BASE_DIR / "03_Machine_Learning" / "offres_classifiees_ml.xlsx",
+    BASE_DIR / "02_Preprocessing" / "data_intermediaires" / "offres_preprocessees.xlsx",
+]
 
     for path in candidats:
 

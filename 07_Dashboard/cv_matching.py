@@ -100,15 +100,10 @@ def extraire_competences(texte):
 def charger_offres():
 
     fichiers = [
-
-        BASE_DIR / "data_finale" / "offres_finales.xlsx",
-
         BASE_DIR / "04_IA_Gemini" / "offres_enrichies_ia.xlsx",
-
         BASE_DIR / "03_Machine_Learning" / "offres_classifiees_ml.xlsx",
-
         BASE_DIR / "02_Preprocessing" / "data_intermediaires" / "offres_preprocessees.xlsx",
-
+        BASE_DIR / "data_finale" / "offres_finales.xlsx",
     ]
 
     for fichier in fichiers:
@@ -116,6 +111,8 @@ def charger_offres():
         if fichier.exists():
 
             df = pd.read_excel(fichier)
+
+            st.session_state["source_offres"] = str(fichier)
 
             return df
 
@@ -199,13 +196,19 @@ def preparer_offres(df):
 
     df["texte_matching"] = (
 
-        df["titre"] + " " +
+     df["titre"] + " " +
 
-        df["description"] + " " +
+     df["description"] + " " +
 
-        df["competences"] + " " +
+     df["competences"] + " " +
 
-        df["domaine"]
+     df["domaine"] + " " +
+
+     df.get("domaine_ia", pd.Series("", index=df.index)).fillna("").astype(str) + " " +
+
+     df.get("experience_ia", pd.Series("", index=df.index)).fillna("").astype(str) + " " +
+
+     df.get("type_contrat_ia", pd.Series("", index=df.index)).fillna("").astype(str)
 
     )
 
@@ -380,7 +383,8 @@ def afficher_cv_matching():
 
 
                 offres = preparer_offres(df)
-
+                st.info(f"Source : {st.session_state.get('source_offres', 'Inconnue')}")
+                st.info(f"Nombre d'offres disponibles pour le matching : {len(offres)}")
                 resultats = calculer_matching(
 
                     texte_cv,
