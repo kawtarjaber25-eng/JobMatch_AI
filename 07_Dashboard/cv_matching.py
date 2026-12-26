@@ -383,8 +383,6 @@ def afficher_cv_matching():
 
 
                 offres = preparer_offres(df)
-                st.info(f"Source : {st.session_state.get('source_offres', 'Inconnue')}")
-                st.info(f"Nombre d'offres disponibles pour le matching : {len(offres)}")
                 resultats = calculer_matching(
 
                     texte_cv,
