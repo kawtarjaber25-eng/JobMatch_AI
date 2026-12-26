@@ -191,10 +191,10 @@ def charger_donnees():
 
     
     candidats = [
-    DATA_FINALE / "offres_finales.xlsx",
     BASE_DIR / "04_IA_Gemini" / "offres_enrichies_ia.xlsx",
     BASE_DIR / "03_Machine_Learning" / "offres_classifiees_ml.xlsx",
     BASE_DIR / "02_Preprocessing" / "data_intermediaires" / "offres_preprocessees.xlsx",
+    DATA_FINALE / "offres_finales.xlsx",
 ]
 
     for path in candidats:
@@ -356,8 +356,6 @@ if st.session_state.selected_domain is None:
 
     </div>
     """)
-
-
     a, b, c = st.columns(3)
 
     for col, label, value in [
